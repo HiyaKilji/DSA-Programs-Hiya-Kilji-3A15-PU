@@ -1,0 +1,46 @@
+// Given a positive integer n, find the smallest integer with the same digits
+// that is greater than n. Return -1 if none exists or it doesn't fit in 32 bits.
+// Approach: "next permutation" on the digits.
+//   1. From the right, find the first digit that is smaller than its right
+//      neighbour (the pivot). If none, the digits are in descending order,
+//      so no greater number exists -> return -1.
+//   2. From the right, find the first digit larger than the pivot and swap.
+//   3. Reverse the digits after the pivot's position to make them smallest.
+//   4. Check the result fits in a 32-bit int.
+// Time: O(d) where d = number of digits  Space: O(d)
+class Solution {
+    public int nextGreaterElement(int n) {
+        char[] digits = String.valueOf(n).toCharArray();
+        int len = digits.length;
+ 
+        // Step 1: find the pivot
+        int i = len - 2;
+        while (i >= 0 && digits[i] >= digits[i + 1]) {
+            i--;
+        }
+        if (i < 0) return -1;
+ 
+        // Step 2: find the rightmost digit larger than the pivot and swap
+        int j = len - 1;
+        while (digits[j] <= digits[i]) {
+            j--;
+        }
+        char temp = digits[i];
+        digits[i] = digits[j];
+        digits[j] = temp;
+ 
+        // Step 3: reverse the suffix after the pivot
+        int left = i + 1, right = len - 1;
+        while (left < right) {
+            char t = digits[left];
+            digits[left] = digits[right];
+            digits[right] = t;
+            left++;
+            right--;
+        }
+ 
+        // Step 4: overflow check
+        long result = Long.parseLong(new String(digits));
+        return result > Integer.MAX_VALUE ? -1 : (int) result;
+    }
+}
