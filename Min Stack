@@ -1,0 +1,46 @@
+// Approach: each stack entry stores two values: the pushed value and the
+// minimum of the stack at that moment. So getMin() is just the top's min.
+// All operations run in O(1) time.
+import java.util.ArrayDeque;
+import java.util.Deque;
+ 
+class MinStack 
+{
+    // each entry: [value, minimum so far]
+    private final Deque<int[]> stack;
+ 
+    public MinStack() 
+    {
+        stack = new ArrayDeque<>();
+    }
+ 
+    public void push(int val) 
+    {
+        int min = stack.isEmpty() ? val : Math.min(val, stack.peek()[1]);
+        stack.push(new int[] { val, min });
+    }
+ 
+    public void pop() 
+    {
+        stack.pop();
+    }
+ 
+    public int top() 
+    {
+        return stack.peek()[0];
+    }
+ 
+    public int getMin() 
+    {
+        return stack.peek()[1];
+    }
+}
+ 
+/**
+ * Your MinStack object will be instantiated and called as such:
+ * MinStack obj = new MinStack();
+ * obj.push(val);
+ * obj.pop();
+ * int param_3 = obj.top();
+ * int param_4 = obj.getMin();
+ */
